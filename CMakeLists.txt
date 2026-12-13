@@ -46,7 +46,15 @@ rclcpp_components_register_node(${PROJECT_NAME}_node
   PLUGIN "rcss3d_nao::Rcss3dNaoNode"
   EXECUTABLE ${PROJECT_NAME})
 
-ament_target_dependencies(${PROJECT_NAME}_node ${THIS_PACKAGE_INCLUDE_DEPENDS})
+target_link_libraries(${PROJECT_NAME}_node
+  ${geometry_msgs_TARGETS}
+  ${nao_lola_command_msgs_TARGETS}
+  ${nao_lola_sensor_msgs_TARGETS}
+  ${rclcpp_components_TARGETS}
+  rcss3d_agent::rcss3d_agent
+  rcss3d_agent_msgs_to_soccer_interfaces::rcss3d_agent_msgs_to_soccer_interfaces
+  ${sensor_msgs_TARGETS}
+  ${soccer_vision_3d_msgs_TARGETS})
 
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 ament_export_dependencies(${THIS_PACKAGE_INCLUDE_DEPENDS})
